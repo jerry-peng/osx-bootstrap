@@ -6,6 +6,9 @@
 
 echo "Configuring..."
 
+# Set global .gitignore
+git config --global core.excludesFile '~/.dotfiles/git/.gitignore'
+
 # Disabling write permissions and updating owner of zshr directories, otherwise
 # zsh considers this directory insecure and prevents compinit.
 echo "Disable write permission, and update owner for zsh directory"
