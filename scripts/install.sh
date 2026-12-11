@@ -122,15 +122,16 @@ CASKS=(
     bambu-studio
     battle-net
     blender
-    calibre
     canon-eos-utility
+    claude
+    claude-code
     docker
     discord
     firefox
     freecad
     godot
     google-chrome
-    iterm2
+    kitty
     malwarebytes
     obsidian
     qbittorrent
@@ -178,14 +179,14 @@ done
 echo "Cleaning up..."
 brew cleanup
 
-echo "Installing global pip packages..."
+echo "Upgrade pip..."
 sudo python3 -m pip install --upgrade pip
-PIP_PACKAGES=(
-    pip-review
+echo "Installing pipx applications"
+PIPX_APPS=(
     pynvim
 )
-for package in ${PIP_PACKAGES[@]}; do
-    pip3 install --break-system-packages $package
+for app in ${PIPX_APPS[@]}; do
+    pipx install $app
 done
 
 echo "Installing global npm packages..."

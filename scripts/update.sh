@@ -9,9 +9,6 @@ brew upgrade
 echo "Cleaning up brew..."
 brew autoremove && brew cleanup
 
-echo "Updating pip packages..."
-pip-review --local --interactive
-
 echo "Updating npm packages..."
 npm update -g
 
